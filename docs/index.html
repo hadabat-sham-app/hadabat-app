@@ -47,7 +47,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 nav{position:fixed;bottom:0;left:0;right:0;top:auto;background:#fff;border-top:1px solid var(--bd);box-shadow:none;display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom);overflow:visible}
 nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;font-size:11.5px;color:var(--mu);border:0;border-top:2px solid transparent;background:#fff}
 nav button.on{color:var(--p);border-top-color:var(--p);font-weight:700}
-nav .d-only{display:none}nav .o1{order:1}nav .o2{order:2}nav .m-only{order:3}
+nav .d-only{display:none}nav .o1{order:1}nav .o2{order:2}nav .m-only{order:3}@media(min-width:700px){nav .o1,nav .o2,nav .m-only{order:0}}
 main{padding:14px 14px 96px;max-width:760px}
 .card{border:1px solid var(--bd);box-shadow:none;border-radius:14px;padding:16px;margin-bottom:14px}
 .stat{border:1px solid var(--bd);box-shadow:none;border-radius:14px;padding:14px}.stat small{color:var(--mu);font-size:13px}.stat b{font-size:20px;margin-top:6px}
@@ -457,7 +457,7 @@ if(/; wv\)/.test(navigator.userAgent)){toast('حدّث التطبيق لآخر �
 const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},2000);toast('تم تجهيز ملف Excel')}
 
 show();
-const BUILD='20261129b',T0=Date.now();addEventListener('error',e=>{try{let d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#fff;color:#c62828;border:1px solid #c62828;border-radius:8px;padding:8px;font-size:12px;direction:ltr;word-break:break-all';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=String(e.message||e.error).slice(0,200)+' @'+(e.lineno||'')}catch(x){}});
+const BUILD='20261129c',T0=Date.now();addEventListener('error',e=>{try{let d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#fff;color:#c62828;border:1px solid #c62828;border-radius:8px;padding:8px;font-size:12px;direction:ltr;word-break:break-all';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=String(e.message||e.error).slice(0,200)+' @'+(e.lineno||'')}catch(x){}});
 async function chkUpd(){try{const r=await fetch('index.html?_='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
 const lu=document.getElementById('lu'),lp=document.getElementById('lp');if(lu&&lp&&!lu.value&&!lp.value&&document.activeElement!==lu&&document.activeElement!==lp){if(sessionStorage.rl!==m[1]){sessionStorage.rl=m[1];location.reload()}return}
 if(Date.now()-T0<20000){if(sessionStorage.rl!==m[1]){sessionStorage.rl=m[1];location.reload()}return}
