@@ -1,7 +1,5 @@
 const { app, BrowserWindow, Menu, shell } = require('electron');
 const URL = 'https://hadabat-sham-app.github.io/hadabat-app/';
-app.disableHardwareAcceleration();
-app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('disable-features','CalculateNativeWinOcclusion');
 let win;
 function create() {
