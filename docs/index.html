@@ -243,8 +243,8 @@ function mealsV(){const D=SH.d.dishes,I=S.items;
    wire();upd();if(foc){const e=m.querySelector(foc);if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(_){}}}};
   const eq=(q,u,pv,pu,c)=>ad(q)+' '+u+' × '+money(pv)+' / '+pu+' = '+money(r2(c));
   const wc=i=>' <button type="button" class="wch" data-lw="'+i+'">وحدة كاملة</button>';
-  const hintTxt=(l,x,i)=>{if(l.src!=='man'&&!x.it)return l.name.trim()?'<span class="warn">الصنف ده مش في المخزون، اكتب اسمه صح أو اضغط «مكوّن يدوي»</span>':'';
-   if(!l.name.trim())return '';
+  const hintTxt=(l,x,i)=>{if(l.src!=='man'&&!x.it)return l.name.trim()?'<span class="warn">الصنف ده مش في المخزون، اكتب اسمه صح أو اضغط «مكوّن يدوي»</span>':wc(i);
+   if(!l.name.trim())return wc(i);
    if(x.it){if(!(x.it.cost>0))return '<span class="warn">في المخزون بدون سعر شراء بعد</span>';
     return 'من المخزون · '+pref(x.it)+(gNum(l.q)>0?'<br>المستخدم: '+eq(l.q,x.du,x.pv,x.pu,x.cost):' · اكتب الكمية المستخدمة')+wc(i)}
    if(x.known&&gNum(l.q)>0)return 'المستخدم: '+eq(l.q,l.u,x.pv,x.bu,x.cost)+wc(i);
